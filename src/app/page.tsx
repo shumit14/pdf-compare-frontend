@@ -53,7 +53,8 @@ export default function Home() {
     const progressPromise = simulateProgress();
 
     try {
-      const res = await fetch("http://localhost:8000/compare", { method: "POST", body: formData });
+      const API_URL = process.env.NEXT_PUBLIC_API_URL;
+      const res = await fetch(`${API_URL}/compare`, { method: "POST", body: formData });
       await progressPromise;
 
       if (!res.ok) {
