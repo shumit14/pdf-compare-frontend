@@ -1,9 +1,8 @@
-import type { NextConfig } from "next";
-import type { Configuration } from "webpack";
-
-const nextConfig: NextConfig = {
-  webpack: (config: Configuration) => {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  webpack: (config) => {
     config.resolve = config.resolve || {};
+
     config.resolve.alias = {
       ...(config.resolve.alias || {}),
       canvas: false,
@@ -18,4 +17,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
